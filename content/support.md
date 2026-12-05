@@ -11,16 +11,18 @@ cut style? Email us anytime at
 
 ### What's the difference between Free, Annual, and Lifetime?
 
-- **Free Forever:** All **8 built-in starter puzzles** (plus any puzzles you've
-  already saved) remain playable forever—with zero ads and zero accounts.
-- **Annual Plan (`$1.99/year`):** Includes a **2-week (14-day) free trial** for
-  eligible Apple accounts and unlocks unlimited custom photo puzzles and custom
-  categories. Cancel anytime in Apple Account Settings.
-- **Lifetime Unlock (`$4.99` one-time):** Pay once to unlock unlimited custom
-  photo puzzles and custom categories forever, with no recurring subscription.
-  *(Lifetime does not include a free trial. If you already have an Annual
-  subscription, cancel it in Apple Account Settings after purchasing Lifetime
-  to prevent future renewals.)*
+- **Free Forever:** All **8 built-in starter puzzles** are free to play
+  forever—zero ads, zero timers, and zero accounts.
+- **Annual Plan (`$3.99/year`):** Includes a **2-week (14-day) free trial** for
+  eligible Apple accounts to create and play unlimited custom photo puzzles and
+  custom categories, with Family Sharing. Cancel anytime in Apple Account
+  Settings. Saved custom puzzles stay safely in your library if a subscription
+  lapses and unlock again whenever Pro is active.
+- **Lifetime Unlock (`$9.99` one-time):** Pay once to unlock unlimited custom
+  photo puzzles and custom categories forever, with no recurring subscription
+  and Family Sharing included. *(Lifetime has no free trial. If you already
+  subscribe, cancel your annual subscription in Apple Account Settings after
+  purchasing Lifetime to stop future renewals.)*
 
 ### Is Family Sharing supported?
 

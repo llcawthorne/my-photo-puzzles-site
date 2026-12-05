@@ -22,7 +22,7 @@
 
   <div class="mt-10 space-y-12">
     {{- range . }}
-    <section id="{{ .id }}">
+    <section id="{{ .id }}" class="scroll-mt-20">
       <h2 class="border-b border-line pb-2 font-serif text-2xl font-semibold tracking-tight">{{ .title }}</h2>
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
         {{- range .items }}
@@ -46,7 +46,7 @@
   {{- end }}
 
   <!-- Quick Tips Callout Box -->
-  <section id="tips" class="mt-14 rounded-panel border border-line bg-mat p-7 sm:p-9">
+  <section id="tips" class="mt-14 scroll-mt-20 rounded-panel border border-line bg-mat p-7 sm:p-9">
     <div class="grid gap-8 md:grid-cols-2">
       <div>
         <h2 class="font-serif text-xl font-semibold text-ink">How to Import a Photo (3 Steps)</h2>

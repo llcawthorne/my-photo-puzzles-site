@@ -21,13 +21,13 @@ categories, and star goal achievements are stored strictly in local app storage
 on your iPad or iPhone. Your photos are never uploaded, scanned, or shared with
 the developer or any third party.
 
-## Photo Library &amp; Files Access
+## Photo Library & Files Access
 
 My Photo Puzzles uses Apple's privacy-preserving system photo picker
 (`PhotosPicker`) and Files importer. The app accesses only the specific images
 you explicitly select to turn into puzzles—never your full photo library.
 
-## Subscriptions &amp; Billing
+## Subscriptions & Billing
 
 All subscriptions, the 2-week free trial, Family Sharing, and Lifetime Unlock
 purchases are processed directly by Apple via StoreKit 2. We never see or store

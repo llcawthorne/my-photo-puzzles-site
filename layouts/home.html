@@ -1,13 +1,14 @@
 {{ define "main" }}
-{{- $hasScreenshots := gt (len site.Params.screenshots) 0 -}}
+{{- $screenshots := first 3 site.Params.screenshots -}}
+{{- $hasScreenshots := gt (len $screenshots) 0 -}}
 
 <!-- Hero -->
-<section class="mx-auto max-w-6xl px-6 pt-12 pb-16 sm:px-10 sm:pt-18 sm:pb-20">
+<section class="mx-auto max-w-6xl px-6 pt-12 pb-16 sm:px-10 sm:pt-18 sm:pb-20" aria-labelledby="hero-title">
   <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
     <div class="lg:col-span-6">
       <div class="flex flex-wrap items-center gap-3.5">
-        {{- with site.Params.appIcon }}
-        <img src="{{ . | relURL }}" alt="{{ site.Title }} app icon" width="64" height="64" class="h-16 w-16 rounded-icon border border-line bg-surface shadow-sm">
+        {{- with (site.Params.appIconUI | default site.Params.appIcon) }}
+        <img src="{{ . | relURL }}" alt="{{ site.Title }} app icon" width="64" height="64" decoding="async" class="h-16 w-16 rounded-icon border border-line bg-surface shadow-sm">
         {{- end }}
         <span class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-muted">
           <span class="h-2 w-2 rounded-full bg-gold" aria-hidden="true"></span>
@@ -15,24 +16,26 @@
         </span>
       </div>
 
-      <h1 class="mt-6 font-serif text-4xl leading-[1.12] font-semibold tracking-tight sm:text-5xl">
+      <h1 id="hero-title" class="mt-6 font-serif text-4xl leading-[1.12] font-semibold tracking-tight text-balance sm:text-5xl">
         Pick a picture. Find a piece. Make it yours.
       </h1>
 
-      <p class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-lg">
         Turn your favorite family snapshots, travel photos, and classic artwork into relaxing, tactile jigsaw puzzles on iPad and iPhone — with 5 handmade cut styles, 16 to 200 pieces, gentle music, and zero accounts.
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-4">
         {{- if site.Params.appStoreURL }}
-        <a href="{{ site.Params.appStoreURL }}" class="inline-flex items-center gap-3 rounded-full bg-evergreen px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-pine">
           {{- if site.Params.appStoreBadge }}
-          <img src="{{ site.Params.appStoreBadge | relURL }}" alt="Download on the App Store" class="h-11 w-auto">
+          <a href="{{ site.Params.appStoreURL }}" rel="noopener noreferrer" class="inline-block transition-opacity hover:opacity-90">
+            <img src="{{ site.Params.appStoreBadge | relURL }}" alt="Download on the App Store" decoding="async" class="h-12 w-auto">
+          </a>
           {{- else }}
-          <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94.99-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.52 2.83-1.33"/></svg>
-          <span>Download on the App Store</span>
+          <a href="{{ site.Params.appStoreURL }}" rel="noopener noreferrer" class="inline-flex items-center gap-3 rounded-full bg-evergreen px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-pine">
+            <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94.99-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.52 2.83-1.33"/></svg>
+            <span>Download on the App Store</span>
+          </a>
           {{- end }}
-        </a>
         {{- else }}
         <div class="inline-flex items-center gap-3 rounded-full bg-evergreen px-5 py-3 text-sm font-semibold text-cream shadow-sm">
           <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94.99-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.52 2.83-1.33"/></svg>
@@ -51,13 +54,13 @@
       </p>
     </div>
 
-    <!-- Tabletop Showcase (iPad Landscape + iPhone) -->
+    <!-- Tabletop Showcase (populate params.screenshots in hugo.toml for iPad & iPhone screenshots) -->
     <div class="lg:col-span-6">
       {{- if $hasScreenshots }}
-      <div class="grid gap-4 {{ if eq (len site.Params.screenshots) 1 }}max-w-lg mx-auto{{ else }}sm:grid-cols-2{{ end }}">
-        {{- range first 3 site.Params.screenshots }}
+      <div class="grid gap-4 {{ if eq (len $screenshots) 1 }}mx-auto max-w-lg{{ else if eq (len $screenshots) 2 }}sm:grid-cols-2{{ else }}sm:grid-cols-3{{ end }}">
+        {{- range $screenshots }}
         <figure class="overflow-hidden rounded-tablet border border-line bg-surface p-2 shadow-sm">
-          <img src="{{ .src | relURL }}" alt="{{ .alt }}" class="w-full rounded-panel object-cover">
+          <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async" class="w-full rounded-panel object-cover">
         </figure>
         {{- end }}
       </div>
@@ -86,8 +89,9 @@
               <div class="aspect-4/3 rounded-md bg-evergreen/30 border border-evergreen/35"></div>
               <div class="aspect-4/3 rounded-md bg-evergreen/45 border border-evergreen/40"></div>
               <div class="aspect-4/3 rounded-md bg-terracotta/35 border border-terracotta/40"></div>
-              <div class="aspect-4/3 rounded-md border-2 border-dashed border-accent/50 bg-surface/60 flex items-center justify-center text-[11px] font-medium text-accent">
-                Snap
+              <div class="aspect-4/3 rounded-md border-2 border-dashed border-accent/50 bg-surface/60 flex items-center justify-center gap-1 text-[11px] font-medium text-accent">
+                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg>
+                <span>Snap</span>
               </div>
             </div>
             <div class="mt-3 flex items-center justify-between text-xs text-muted">
@@ -103,7 +107,7 @@
         <!-- iPhone Companion Strip -->
         <div class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-icon border border-line bg-surface/90 px-4 py-3 text-xs text-muted">
           <span><strong class="text-ink">iPad &amp; iPhone</strong> · Designed iPad-first for a full puzzle table, cozy on iPhone too.</span>
-          <span class="text-[11px]">Add screenshots in <code class="font-mono text-ink">hugo.toml</code></span>
+          <span class="text-[11px] font-medium text-accent">16–200 pieces · 5 cut styles</span>
         </div>
       </div>
       {{- end }}
@@ -112,11 +116,11 @@
 </section>
 
 <!-- 4-Item Feature Highlights -->
-<section class="border-t border-line bg-surface/65">
+<section class="border-t border-line bg-surface/65" aria-labelledby="features-title">
   <div class="mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20">
     <div class="max-w-2xl">
       <p class="text-xs font-semibold tracking-wider text-accent uppercase">Crafted for Calm Play</p>
-      <h2 class="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+      <h2 id="features-title" class="mt-2 font-serif text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         A quiet puzzle table, right in your hands.
       </h2>
     </div>
@@ -158,11 +162,11 @@
 </section>
 
 <!-- 5 Handmade Cut Styles Strip -->
-<section class="border-t border-line">
+<section class="border-t border-line" aria-labelledby="cuts-title">
   <div class="mx-auto max-w-6xl px-6 py-16 sm:px-10">
     <div class="max-w-2xl">
       <p class="text-xs font-semibold tracking-wider text-accent uppercase">5 Handmade Cut Styles</p>
-      <h2 class="mt-2 font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+      <h2 id="cuts-title" class="mt-2 font-serif text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
         Preview the cut lines before you play.
       </h2>
     </div>
@@ -212,7 +216,7 @@
 </section>
 
 <!-- Friendly Photo Ideas Callout -->
-<section class="border-t border-line">
+<section class="border-t border-line" aria-labelledby="ideas-title">
   <div class="mx-auto max-w-6xl px-6 py-12 sm:px-10">
     <div class="flex flex-col justify-between gap-6 rounded-panel border border-line bg-mat p-7 sm:flex-row sm:items-center sm:p-9">
       <div class="max-w-2xl">
@@ -220,7 +224,7 @@
           <svg class="h-3.5 w-3.5 fill-current text-gold" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
           Need Puzzle Photo Ideas?
         </p>
-        <h2 class="mt-2 font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h2 id="ideas-title" class="mt-2 font-serif text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
           Discover free museum paintings, Hubble nebulae, and cozy wallpapers.
         </h2>
         <p class="mt-2 text-sm leading-relaxed text-muted">
@@ -238,12 +242,12 @@
 </section>
 
 <!-- Transparent Pricing Strip -->
-<section class="border-t border-line bg-surface/50">
+<section class="border-t border-line bg-surface/50" aria-labelledby="pricing-title">
   <div class="mx-auto max-w-6xl px-6 py-14 sm:px-10 sm:py-16">
     <div class="rounded-panel border border-line bg-surface p-7 sm:p-9">
       <div class="max-w-2xl">
         <p class="text-xs font-semibold tracking-wider text-accent uppercase">Simple, Family-Friendly Pricing</p>
-        <h2 class="mt-2 font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h2 id="pricing-title" class="mt-2 font-serif text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
           Start free forever. Unlock unlimited custom photos anytime.
         </h2>
         <p class="mt-2 text-sm leading-relaxed text-muted">

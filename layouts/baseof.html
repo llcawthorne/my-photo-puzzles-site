@@ -14,8 +14,8 @@
   <header class="border-b border-line bg-canvas/90 backdrop-blur-sm">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
       <a class="flex items-center gap-3 font-serif text-lg font-semibold tracking-tight" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>
-        {{- with site.Params.appIcon }}
-        <img src="{{ . | relURL }}" alt="" width="30" height="30" class="h-7.5 w-7.5 rounded-lg border border-line object-cover">
+        {{- with (site.Params.appIconUI | default site.Params.appIcon) }}
+        <img src="{{ . | relURL }}" alt="" width="30" height="30" decoding="async" class="h-7.5 w-7.5 rounded-lg border border-line object-cover">
         {{- else }}
         <span class="h-2.5 w-2.5 rounded-full bg-evergreen" aria-hidden="true"></span>
         {{- end }}
@@ -23,13 +23,13 @@
       </a>
       <nav aria-label="Primary" class="flex items-center gap-5 text-sm font-medium text-muted sm:gap-6">
         {{ with site.GetPage "/ideas" }}
-        <a class="transition-colors hover:text-ink" href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>Photo Ideas</a>
+        <a class="transition-colors hover:text-ink aria-[current=page]:text-ink" href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>Photo Ideas</a>
         {{ end }}
         {{ with site.GetPage "/privacy" }}
-        <a class="transition-colors hover:text-ink" href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>Privacy</a>
+        <a class="transition-colors hover:text-ink aria-[current=page]:text-ink" href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>Privacy</a>
         {{ end }}
         {{ with site.GetPage "/support" }}
-        <a class="transition-colors hover:text-ink" href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>Support</a>
+        <a class="transition-colors hover:text-ink aria-[current=page]:text-ink" href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>Support</a>
         {{ end }}
       </nav>
     </div>

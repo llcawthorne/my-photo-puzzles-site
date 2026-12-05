@@ -1,0 +1,137 @@
+@import "tailwindcss" source(none);
+/* Source templates directly so the first build works before Hugo writes its stats. */
+@source "layouts";
+@source "content";
+@source "hugo_stats.json";
+
+@theme static {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --radius-panel: 1.5rem;
+  --radius-icon: 1rem;
+  --radius-tablet: 1.75rem;
+
+  /* Craft tabletop palette (swap these tokens to re-theme for another app) */
+  --color-cream: #f7f2e6;
+  --color-evergreen: #336657;
+  --color-pine: #1e685a;
+  --color-peach: #f0cfb0;
+  --color-peach-soft: #faf2de;
+  --color-gold: #e6a137;
+  --color-gold-warm: #f0b956;
+  --color-terracotta: #f58155;
+  --color-sky: #50b8ed;
+
+  /* Light mode surfaces & ink */
+  --color-canvas: #f7f2e6;
+  --color-surface: #fffdf9;
+  --color-mat: #f5e6d3;
+  --color-ink: #293d3b;
+  --color-muted: #616b63;
+  --color-line: #e5dccb;
+  --color-accent: #336657;
+  --color-accent-hover: #1e685a;
+  --color-tint: #e5efea;
+
+  /* Dark mode surfaces & ink (Cozy Evening Tabletop) */
+  --color-night-canvas: #131c1a;
+  --color-night-surface: #1c2926;
+  --color-night-mat: #22322e;
+  --color-night-ink: #f5f1e8;
+  --color-night-muted: #a9b5b0;
+  --color-night-line: #2c3e39;
+  --color-night-accent: #4ea88c;
+  --color-night-accent-hover: #63bd9f;
+  --color-night-tint: #20352e;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-canvas: var(--color-night-canvas);
+      --color-surface: var(--color-night-surface);
+      --color-mat: var(--color-night-mat);
+      --color-ink: var(--color-night-ink);
+      --color-muted: var(--color-night-muted);
+      --color-line: var(--color-night-line);
+      --color-accent: var(--color-night-accent);
+      --color-accent-hover: var(--color-night-accent-hover);
+      --color-tint: var(--color-night-tint);
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .prose-copy > * + * {
+    margin-block-start: 1rem;
+  }
+
+  .prose-copy > h2 {
+    margin-block-start: 2.5rem;
+    padding-block-end: 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-size: 1.625rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .prose-copy > h3 {
+    margin-block-start: 1.5rem;
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .prose-copy > h3 + p {
+    margin-block-start: 0.25rem;
+  }
+
+  .prose-copy a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  .prose-copy strong {
+    color: var(--color-ink);
+  }
+
+  .prose-copy blockquote {
+    border-left: 3px solid var(--color-gold);
+    border-radius: 0 1rem 1rem 0;
+    background-color: var(--color-surface);
+    padding: 1rem 1.25rem;
+    color: var(--color-muted);
+  }
+
+  .prose-copy ul,
+  .prose-copy ol {
+    padding-inline-start: 1.25rem;
+  }
+
+  .prose-copy ul {
+    list-style-type: disc;
+  }
+
+  .prose-copy ol {
+    list-style-type: decimal;
+  }
+
+  .prose-copy li + li {
+    margin-block-start: 0.5rem;
+  }
+}

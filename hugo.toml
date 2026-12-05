@@ -1,0 +1,37 @@
+baseURL = 'https://my-photo-puzzles.cawthorne.dev/'
+locale = 'en-US'
+title = 'My Photo Puzzles'
+disableKinds = ['taxonomy', 'term', 'rss']
+enableRobotsTXT = true
+
+[params]
+  description = 'Turn your favorite photos into relaxing, tactile jigsaw puzzles on iPad and iPhone — with 5 handmade cut styles, 16 to 200 pieces, gentle music, and zero ads, timers, or accounts.'
+  supportEmail = 'my-photo-puzzles@cawthorne.dev'
+  appStoreURL = ''
+  appStoreBadge = ''
+  appIcon = 'images/app-icon.png'
+  # Optional 1200x630 social preview image relative to static/ (falls back to appIcon).
+  ogImage = ''
+  # Add entries for iPad and iPhone screenshots relative to static/ with alt text.
+  screenshots = []
+
+[build]
+  [build.buildStats]
+    enable = true
+
+  [[build.cachebusters]]
+    source = 'assets/notwatching/hugo_stats\.json'
+    target = 'css'
+
+[module]
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+
+  [[module.mounts]]
+    source = 'hugo_stats.json'
+    target = 'assets/notwatching/hugo_stats.json'
+    disableWatch = true
+
+[security.exec]
+  allow = ['^node$', '^tailwindcss$']
